@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react'
 import { motion, useScroll } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
@@ -50,9 +51,13 @@ export function Nav() {
           {site.name}
           <span className="text-accent">_</span>
         </Link>
-        <nav className="flex items-center gap-6">
+        <nav className="flex items-center gap-4 sm:gap-6">
           {link('/#work', 'Work')}
           {link('/about', 'About')}
+          <a href={`${import.meta.env.BASE_URL}${site.resume}`} download={site.resume} className="font-mono link-draw inline-flex items-center gap-1.5 text-[12px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-accent">
+            Résumé
+            <Download className="size-3.5" />
+          </a>
           <a href={`mailto:${site.email}`} className="font-mono link-draw text-[12px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-accent">
             Contact
           </a>

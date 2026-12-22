@@ -44,3 +44,17 @@ cp -R <project>/dist/client/. .
 touch .nojekyll && git add -A && git commit -m "Deploy" && git push origin gh-pages
 git -C <project> worktree remove --force /tmp/ghp
 ```
+
+## Resume
+
+The resume source is `resume/resume.html` (A4, print CSS, fonts loaded from
+`node_modules`). The generated PDF lives at `public/Keshav_Srinivasan_Resume.pdf`
+so it is served with the site. Regenerate it after editing:
+
+```sh
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless=new --disable-gpu --no-pdf-header-footer \
+  --user-data-dir=/tmp/chrome-resume-profile \
+  --print-to-pdf="$PWD/public/Keshav_Srinivasan_Resume.pdf" \
+  "file://$PWD/resume/resume.html"
+```

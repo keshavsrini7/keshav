@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keshav Srinivasan — Resume</title>
+<style>
+  @font-face {
+    font-family: 'Geist';
+    src: url('../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Geist Mono';
+    src: url('../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+
+  :root {
+    --ink: #0b1524;
+    --body: #243247;
+    --muted: #5b6b80;
+    --accent: #0369a1;
+    --line: #d8e0ea;
+  }
+
+  * { box-sizing: border-box; }
+
+  @page {
+    size: A4;
+    margin: 13mm 15mm 12mm;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: var(--body);
+    font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  main { width: 100%; }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1.6px solid var(--ink);
+    margin-bottom: 11px;
+  }
+  h1 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 25pt;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+  }
+  .role {
+    margin: 5px 0 0;
+    color: var(--accent);
+    font-size: 10pt;
+    font-weight: 650;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+  }
+  .contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    font-size: 8.6pt;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .contact a { color: var(--body); text-decoration: none; }
+  .contact .row span + span::before {
+    content: '·';
+    margin: 0 5px;
+    color: #9aa8ba;
+  }
+
+  /* Sections */
+  section { margin-top: 10px; }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-size: 8.3pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  h2::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  p { margin: 0; }
+  a { color: inherit; }
+
+  .summary { font-size: 9.7pt; color: var(--body); }
+  .summary strong { color: var(--ink); font-weight: 650; }
+
+  /* Highlights */
+  .highlights {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .highlights li {
+    position: relative;
+    padding-left: 12px;
+  }
+  .highlights li::before {
+    content: '';
+    position: absolute;
+    left: 1px;
+    top: 5.5px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .highlights strong { color: var(--ink); font-weight: 650; }
+
+  /* Entries */
+  .entry { break-inside: avoid; margin-bottom: 6.5px; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .entry-title {
+    color: var(--ink);
+    font-weight: 650;
+    font-size: 10pt;
+    letter-spacing: -0.008em;
+  }
+  .entry-title .org { font-weight: 550; color: var(--body); }
+  .entry-title .sep { color: var(--accent); font-weight: 650; margin: 0 4px; }
+  .period {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-family: 'Geist Mono', ui-monospace, Menlo, monospace;
+    font-size: 8pt;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  ul.bullets {
+    margin: 2px 0 0;
+    padding: 0 0 0 12px;
+    list-style: none;
+  }
+  ul.bullets li { position: relative; padding-left: 0; margin: 1px 0; }
+  ul.bullets li::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 6px;
+    width: 3.5px;
+    height: 3.5px;
+    border-radius: 50%;
+    background: #8fa3ba;
+  }
+  ul.bullets strong { color: var(--ink); font-weight: 650; }
+
+  /* Projects */
+  .project { break-inside: avoid; margin-bottom: 5.5px; }
+  .project:last-child { margin-bottom: 0; }
+  .project .entry-title { font-size: 9.8pt; }
+  .project .context {
+    color: var(--muted);
+    font-family: 'Geist Mono', ui-monospace, Menlo, monospace;
+    font-size: 7.8pt;
+    letter-spacing: -0.01em;
+  }
+  .project p { margin-top: 1px; }
+  .stack {
+    margin-top: 1.5px;
+    color: var(--muted);
+    font-family: 'Geist Mono', ui-monospace, Menlo, monospace;
+    font-size: 7.9pt;
+    letter-spacing: -0.015em;
+  }
+
+  /* Skills */
+  .skill-row { margin: 0 0 3.5px; }
+  .skill-row:last-child { margin-bottom: 0; }
+  .skill-row .label {
+    color: var(--ink);
+    font-weight: 650;
+  }
+
+  /* Education */
+  .edu .entry { margin-bottom: 4px; }
+  .edu .entry-title { font-size: 9.7pt; }
+  .edu .school { color: var(--muted); font-size: 9.2pt; }
+
+  .page-break { break-before: page; }
+
+  @media screen {
+    html { background: #eef2f6; }
+    body {
+      width: 210mm;
+      margin: 18px auto;
+      padding: 13mm 15mm 12mm;
+      background: #fff;
+      box-shadow: 0 8px 30px rgba(11, 21, 36, 0.14);
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Keshav Srinivasan</h1>
+      <p class="role">Senior AI/ML Engineer</p>
+    </div>
+    <div class="contact">
+      <div class="row"><span>Chennai, India</span><span>aisolutions.keshav@gmail.com</span></div>
+      <div class="row"><span><a href="https://www.linkedin.com/in/keshav-srini">linkedin.com/in/keshav-srini</a></span><span><a href="https://github.com/keshavsrini">github.com/keshavsrini</a></span></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">Senior AI/ML Engineer architecting and training SLMs and LLMs, retrieval-augmented and agentic systems, and NLP and computer-vision pipelines. Covers the full lifecycle — corpus curation, parameter-efficient fine-tuning with LoRA and QLoRA, rubric-driven evaluation — and ships models to air-gapped, container-orchestrated production. <strong>Contributed to Anthropic’s Opus and Sonnet models</strong> through LLM training and evaluation work at Turing.</p>
+  </section>
+
+  <section>
+    <h2>Key Highlights</h2>
+    <ul class="highlights">
+      <li><strong>Contributed to Anthropic’s Opus and Sonnet models</strong> through large-language-model training, fine-tuning data and evaluation work at Turing, 2024–2025.</li>
+      <li><strong>AYAVAT:</strong> Air-gapped LLM cybersecurity engine adapted with LoRA and QLoRA and grounded in FAISS dense retrieval; the offline threat-intelligence refinement workflow reported 25% fewer false positives.</li>
+      <li><strong>Unit-Test Generator:</strong> Retrieval-grounded code-LLM workflow that generates unit tests for embedded C/C++ inside offline CI/CD pipelines, with a reported 35% lift in code coverage.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Senior AI/ML Engineer<span class="sep">·</span><span class="org">Athrv Cloud</span></div>
+        <div class="period">Jan 2026 – Present</div>
+      </div>
+      <ul class="bullets">
+        <li>Lead AI/ML and LLM system development and give technical direction to three engineers.</li>
+        <li>Architect and train SLMs and LLMs, retrieval-augmented and agentic systems, air-gapped inference stacks, and DRDO-related computer-vision work.</li>
+        <li>Partner with founders across the company lifecycle — funding narratives, pre-sales architecture, product scoping and client interaction.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">AI/ML Engineer<span class="sep">·</span><span class="org">Athrv Cloud</span></div>
+        <div class="period">Jul 2025 – Jan 2026</div>
+      </div>
+      <ul class="bullets">
+        <li>Built LLM applications for cybersecurity analysis and code intelligence: parameter-efficient adaptation with LoRA and QLoRA, FAISS-backed retrieval and prompt and rubric design.</li>
+        <li>Built evaluation harnesses and containerised offline deployments for air-gapped, on-premises infrastructure.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">LLM Trainer<span class="sep">·</span><span class="org">Turing</span></div>
+        <div class="period">Nov 2024 – Jul 2025</div>
+      </div>
+      <ul class="bullets">
+        <li>Contributed to Anthropic’s Opus and Sonnet models through training and evaluation.</li>
+        <li>Ran supervised fine-tuning data work, rubric-driven evaluation and failure analysis for reasoning and code generation to improve response reliability.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Research Assistant<span class="sep">·</span><span class="org">Fleming College</span></div>
+        <div class="period">Dec 2022 – Dec 2023</div>
+      </div>
+      <ul class="bullets">
+        <li>Integrated deep-learning models into IoT and automation systems, and ran real-time accuracy and latency benchmarks on embedded hardware.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Digital Media Coordinator<span class="sep">·</span><span class="org">Toppan Merrill</span></div>
+        <div class="period">Aug 2021 – Feb 2022</div>
+      </div>
+      <ul class="bullets">
+        <li>Coordinated digital media and production workflows across teams in Chennai.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Selected Projects</h2>
+
+    <div class="project">
+      <div class="entry-head">
+        <div class="entry-title">AYAVAT <span class="context">— Athrv Cloud · Generative AI · RAG · Cybersecurity</span></div>
+      </div>
+      <p>Air-gapped AI cybersecurity engine built on locally hosted open-weight LLMs, instruction-tuned with LoRA and QLoRA and grounded in FAISS dense retrieval over an offline threat-intelligence corpus. Reported a <strong>25% reduction in false positives</strong> in the offline threat-intelligence refinement workflow; training and inference run in Docker for reproducible deployment on air-gapped, standalone and on-premises systems.</p>
+      <div class="stack">Hugging Face Transformers · LoRA / QLoRA · PEFT · FAISS · Sentence-transformers · Docker</div>
+    </div>
+
+    <div class="project">
+      <div class="entry-head">
+        <div class="entry-title">Agentic AI Copilot <span class="context">— Athrv Cloud R&amp;D · Agentic AI · Agents</span></div>
+      </div>
+      <p>Multi-agent orchestration layer that decomposes requests into plans and executes multi-step workflows through tool and function calling across enterprise systems. Planner–executor graphs, episodic memory, retrieval grounding, schema-validated structured outputs, permission scopes, loop limits, human-in-the-loop checkpoints and trace logging of every tool call.</p>
+      <div class="stack">Tool calling · Planner–executor agents · RAG · Vector store · FastAPI · Structured outputs</div>
+    </div>
+
+  </section>
+
+  <section class="page-break">
+    <div class="project">
+      <div class="entry-head">
+        <div class="entry-title">Unit-Test Generator <span class="context">— Athrv Cloud · Generative AI · Code Intelligence</span></div>
+      </div>
+      <p>Code-LLM workflow that generates unit tests for embedded C/C++ inside offline CI/CD pipelines, grounded with retrieval over repository headers, interfaces and test conventions. Generated tests pass the same static analysis, lint and quality gates as hand-written code. Reported a <strong>35% increase in code coverage</strong>.</p>
+      <div class="stack">Code LLMs · RAG · Embeddings · C / C++ · CI/CD · Docker</div>
+    </div>
+
+    <div class="project">
+      <div class="entry-head">
+        <div class="entry-title">LLM Training &amp; Evaluation <span class="context">— Research and industry · LLM Training · Evaluation</span></div>
+      </div>
+      <p>End-to-end training and evaluation for SLMs and LLMs: pretraining and instruction corpus curation, supervised fine-tuning, preference optimisation for reasoning and code generation, and rubric-driven evaluation harnesses scoring accuracy, coherence, calibration, prompt sensitivity and failure modes.</p>
+      <div class="stack">Python · PyTorch · Hugging Face · LoRA / QLoRA · Eval harnesses · Rubric scoring</div>
+    </div>
+
+    <div class="project">
+      <div class="entry-head">
+        <div class="entry-title">Full-Stack AI Platform <span class="context">— Athrv Cloud · Full-Stack · MLOps</span></div>
+      </div>
+      <p>End-to-end platform with a typed React front end, FastAPI services, PostgreSQL persistence, Redis-backed job queues and a streaming inference gateway. Container images per service, Kubernetes deployments with health probes and autoscaling, GitHub Actions CI gated on tests and model evals, blue-green rollout with automated rollback, and drift, latency and error telemetry with scheduled retraining.</p>
+      <div class="stack">React · TypeScript · FastAPI · PostgreSQL · Redis · Docker · Kubernetes · GitHub Actions</div>
+    </div>
+
+    <div class="project">
+      <div class="entry-head">
+        <div class="entry-title">AI Quality Inspection &amp; DRDO Imaging <span class="context">— Computer Vision</span></div>
+      </div>
+      <p>CNN defect-detection pipeline that flags surface defects on the line at a calibrated 0.97 confidence threshold, built end to end with transfer learning and OpenCV preprocessing. DRDO-related imaging capabilities — object detection, OCR, digital zooming and panorama stitching with feature matching and homography — tuned for restricted, on-premises networks.</p>
+      <div class="stack">TensorFlow · OpenCV · Python · CNNs · Transfer learning · Object detection · OCR</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <p class="skill-row"><span class="label">Generative AI &amp; LLMs:</span> SLM and LLM development, pretraining-aware dataset design, supervised fine-tuning, LoRA / QLoRA / PEFT, preference tuning (RLHF / DPO), RAG with hybrid retrieval (BM25 + dense), FAISS and vector indexes, cross-encoder reranking, tool and function calling, multi-agent orchestration, prompt and rubric design, hallucination and failure-mode analysis.</p>
+    <p class="skill-row"><span class="label">NLP &amp; Computer Vision:</span> Named-entity recognition, classification and summarisation, OCR and document intelligence, object detection, segmentation, defect detection, image preprocessing and augmentation, digital zooming, panorama stitching. Tools: PyTorch, TensorFlow, OpenCV, Hugging Face Transformers.</p>
+    <p class="skill-row"><span class="label">Machine Learning &amp; Deep Learning:</span> Supervised and unsupervised learning, self-supervised representation learning, anomaly detection, transfer learning, CNNs, RNNs, LSTMs, Transformers, attention mechanisms and embeddings, benchmarking and error analysis, scikit-learn, NumPy, Pandas.</p>
+    <p class="skill-row"><span class="label">Full-Stack Engineering:</span> React, TypeScript, FastAPI, REST APIs, streaming inference gateways, PostgreSQL, Redis, Python, C / C++, JavaScript, SQL, Bash.</p>
+    <p class="skill-row"><span class="label">DevOps &amp; MLOps:</span> Docker, Kubernetes, infrastructure as code, CI/CD pipelines, model registry and experiment tracking, data and model versioning, drift / latency / error telemetry, blue-green and canary rollouts, air-gapped and on-premises deployment, Linux.</p>
+    <p class="skill-row"><span class="label">Data Engineering:</span> ETL and data pipelines, corpus curation and deduplication, structured data extraction, vector embedding pipelines, synthetic data generation, data quality auditing.</p>
+  </section>
+
+  <section class="edu">
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Postgraduate Degree, Artificial Intelligence <span class="school">— Georgian College, Barrie, Ontario, Canada</span></div>
+        <div class="period">2023 – 2024</div>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Postgraduate Certificate, Mechatronics <span class="school">— Fleming College, Peterborough, Ontario, Canada</span></div>
+        <div class="period">2022 – 2023</div>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Bachelor of Engineering, Mechatronics Engineering <span class="school">— Chennai Institute of Technology, India</span></div>
+        <div class="period">2016 – 2020</div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowDown, ArrowUpRight, Plus } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Download, Plus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 
@@ -58,6 +58,12 @@ export function Home() {
                   About me
                   <ArrowUpRight className="size-4" />
                 </Link>
+              </Magnetic>
+              <Magnetic>
+                <a href={`${import.meta.env.BASE_URL}${site.resume}`} download={site.resume} className="inline-flex h-11 items-center gap-2 rounded-control border border-line-strong bg-bg/40 px-5 text-[14px] font-medium text-fg backdrop-blur transition-colors hover:border-accent hover:text-accent">
+                  Résumé
+                  <Download className="size-4" />
+                </a>
               </Magnetic>
             </div>
           </motion.div>
