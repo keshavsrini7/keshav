@@ -12,7 +12,6 @@ export const site = {
   intro: 'Senior AI/ML Engineer architecting and training SLMs and LLMs, retrieval-augmented and agentic systems, and NLP and computer-vision pipelines. I own the full lifecycle — corpus curation, parameter-efficient fine-tuning with LoRA and QLoRA, rubric-driven evaluation — and ship models to air-gapped, container-orchestrated production. Contributed to Anthropic’s Opus and Sonnet models through training and evaluation work at Turing.',
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/keshav-srini' },
-    { label: 'GitHub', href: 'https://github.com/keshavsrini' },
     { label: 'Email', href: 'mailto:aisolutions.keshav@gmail.com' },
   ],
   marquee: [
