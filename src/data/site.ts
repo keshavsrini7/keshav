@@ -193,10 +193,10 @@ export const projects: Project[] = [
     hook: 'React to model registry — one deployable, observable stack.',
     summary: 'An end-to-end platform — React front end, FastAPI services, vector store and model gateway — with containerised CI/CD, observability and automated rollback for every release.',
     role: ['Full-stack architecture', 'MLOps', 'DevOps', 'API design'],
-    stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker', 'Kubernetes', 'GitHub Actions'],
+    stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker', 'Kubernetes', 'CI/CD'],
     body: [
       'A model is a small part of a product. This platform is the rest of it: a typed React front end, FastAPI and REST services, PostgreSQL persistence, Redis-backed job queues, and an inference gateway that fronts the hosted models.',
-      'I owned the full stack and the delivery pipeline: container images per service, infrastructure-as-code templates, Kubernetes deployments with health probes and autoscaling, GitHub Actions CI that gates on tests and model evals, and blue-green rollout with automated rollback.',
+      'I owned the full stack and the delivery pipeline: container images per service, infrastructure-as-code templates, Kubernetes deployments with health probes and autoscaling, CI/CD pipelines that gate on tests and model evals, and blue-green rollout with automated rollback.',
       'MLOps is wired in from the start: experiment and model-version tracking, dataset lineage, drift and latency telemetry on dashboards, alerting on error-rate spikes, and scheduled retraining jobs. The whole platform ships as one reproducible stack for on-premises and air-gapped installs.',
     ],
     size: 'small',
